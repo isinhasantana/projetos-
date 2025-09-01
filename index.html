@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Busca de Filmes</title>
+</head>
+<body>
+    <input type="name" id="filme" placeholder="insira seu filme">
+    <input type="button"  onclick="buscarFilmes()"   value="Enviar">
+
+    <div id="resultado">
+
+    </div>
+
+    <script>
+        async function buscarFilmes() {
+            const filmes = document.getElementById('filme').value
+            const resultado = document.getElementById('resultado')
+
+            try {
+                const apiKey = "725b3618" //Sua API KEY
+
+                const resposta = await fetch(`https://www.omdbapi.com/?t=${encodeURIComponent(filmes)}&apikey=${apiKey}`);
+                const dados = await resposta.json();
+
+                resultado.innerHTML = `
+                <h1>filme: ${dados.Title} ${dados.Year} </h1>
+                <img src="$(dados.Poster)">
+                <p> Genero: ${dados.Genre} </p>
+                `
+
+            
+
+
+
+                
+
+            } catch (err) {
+                resultado.innerHTML = 'Erro ao buscar'
+            }
+
+            //resultado.innerHTML = '$(filmes)'
+
+        }
+    </script>
+</body>
+</html>

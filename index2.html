@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página de Produto</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <section>
+    <img src="celular.png" alt="Produto" id="produto">
+    <h1 id="titulo">Smartphone X</h1>
+    <p id="descricao">Um smartphone moderno, rápido e cheio de recursos para facilitar seu dia a dia.</p>
+    <button class="btn-primary" id="carrinho">Adicionar ao carrinho</button>
+    <button class="btn-secondary">Saiba mais</button>
+  </section>
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script>
+    
+    window.onload = () => {
+      setTimeout(() => {
+        document.getElementById('titulo').style.opacity = '1';
+        document.getElementById('titulo').style.transform = 'translateY(0)';
+      }, 300);
+
+      setTimeout(() => {
+        document.getElementById('descricao').style.opacity = '1';
+        document.getElementById('descricao').style.transform = 'translateY(0)';
+      }, 600);
+
+   
+      gsap.from("#produto", { duration: 1, rotation: 10, opacity: 0, ease: "power2.out" });
+
+   
+      gsap.to("#carrinho", {
+        scale: 1.1,
+        repeat: -1,
+        yoyo: true,
+        duration: 0.8,
+        ease: "power1.inOut",
+        delay: 2
+      });
+    };
+  </script>
+</body>
+</html>
